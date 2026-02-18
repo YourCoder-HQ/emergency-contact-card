@@ -22,17 +22,28 @@ export default function Home() {
   };
 
   const handleGenerate = () => {
-    if (inputValue.length !== 10) {
-      toast.error("Bhai, pura 10 digit ka number chahiye!");
+    // 1. Validation Logic
+    if (!/^\d{10}$/.test(inputValue)) {
+      toast.error("Invalid Phone Number", {
+        style: { borderRadius: '12px' },
+      });
       return;
     }
 
+    // 2. Generation Process
     setIsGenerating(true);
+
+    // Ek realistic delay (800ms) jo "Processing" wali feel de
     setTimeout(() => {
       setIsGenerating(false);
       setShowSticker(true);
-      toast.success("QR Code Taiyar Hai!");
-    }, 600);
+
+      // 3. Success Message
+      toast.success("Sticker Generated!", {
+        icon: '✨',
+        duration: 4000,
+      });
+    }, 800);
   };
 
   const downloadSticker = async () => {
@@ -44,7 +55,7 @@ export default function Home() {
       link.download = `QR-Sticker-${inputValue}.png`;
       link.href = dataUrl;
       link.click();
-      toast.success("Sticker Download Ho Gaya!");
+      toast.success("Your QR sticker is now saved in your gallery.");
     } catch (err) {
       toast.error("Download fail ho gaya!");
     } finally {
@@ -85,8 +96,8 @@ export default function Home() {
                   inputMode="numeric"
                   placeholder="98765 XXXXX"
                   className={`w-full p-5 pl-16 rounded-2xl bg-slate-50 border-2 outline-none font-bold text-2xl transition-all ${inputValue.length > 0 && inputValue.length < 10
-                      ? 'border-orange-300 text-slate-900'
-                      : 'border-transparent text-slate-900 focus:border-[#c1121f]'
+                    ? 'border-orange-300 text-slate-900'
+                    : 'border-transparent text-slate-900 focus:border-[#c1121f]'
                     }`}
                   style={{ color: '#0f172a' }} // Forced black color taaki dikhai de
                   value={inputValue}
@@ -102,7 +113,7 @@ export default function Home() {
               <button
                 onClick={handleGenerate}
                 disabled={isGenerating || inputValue.length !== 10}
-                className="w-full bg-[#c1121f] disabled:bg-slate-200 disabled:text-slate-400 text-white py-5 rounded-2xl font-black text-lg shadow-xl shadow-red-100 transition-all active:scale-95 flex items-center justify-center gap-3"
+                className="w-full bg-[#c1121f] disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed cursor-pointer text-white py-5 rounded-2xl font-black text-lg shadow-xl shadow-red-100 transition-all active:scale-95 flex items-center justify-center gap-3"
               >
                 {isGenerating ? <Loader2 className="animate-spin" /> : "GENERATE STICKER"}
               </button>
@@ -121,7 +132,7 @@ export default function Home() {
           >
             <button
               onClick={() => setShowSticker(false)}
-              className="mb-6 flex items-center gap-2 text-slate-500 font-bold hover:text-[#c1121f] transition-all"
+              className="mb-6 cursor-pointer flex items-center gap-2 text-slate-500 font-bold hover:text-[#c1121f] transition-all"
             >
               <ArrowLeft size={18} /> Back to Edit
             </button>
@@ -133,11 +144,12 @@ export default function Home() {
             <button
               onClick={downloadSticker}
               disabled={isDownloading}
-              className="mt-12 bg-slate-900 hover:bg-black text-white px-12 py-5 rounded-full font-black flex items-center gap-3 shadow-2xl transition-all hover:scale-105"
+              className="mt-12 bg-slate-900 hover:bg-black cursor-pointer text-white px-12 py-5 rounded-full font-black flex items-center gap-3 shadow-2xl transition-all hover:scale-105"
             >
               {isDownloading ? <Loader2 className="animate-spin" /> : <Download size={22} />}
               DOWNLOAD PNG
             </button>
+
           </motion.div>
         )}
       </AnimatePresence>
