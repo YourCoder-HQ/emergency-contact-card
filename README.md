@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚗 QR Sticker Generator Pro
+### Smart Emergency Contact Solution for Vehicles
 
-## Getting Started
+[![Live Demo](https://img.shields.io/badge/demo-live-red?style=for-the-badge&logo=vercel)](https://car-sticker.vercel.app/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-YourCoder.in-black?style=for-the-badge&logo=google-chrome)](https://www.yourcoder.in/portfolio)
 
-First, run the development server:
+A high-performance **Next.js** web application that allows vehicle owners to generate a custom QR sticker. When scanned, it instantly provides options to call or message the owner, ensuring quick communication during emergencies or parking issues.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ✨ Features
+- 📱 **Real-time Generation:** Instantly creates a QR code linked to your phone number.
+- 🎨 **Premium UI/UX:** Built with **Framer Motion** for smooth transitions and a modern "Apple-style" light interface.
+- 🖼️ **Image Export:** High-quality PNG download using `html-to-image` with 4x pixel ratio for crystal clear printing.
+- 🛡️ **Smart Validation:** Real-time mobile number validation with 10-digit constraints.
+- ⚡ **Scan-Ready:** Optimized for Google Lens, iPhone Camera, and all standard QR scanners.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠️ Tech Stack
+| Category | Technology |
+| :--- | :--- |
+| **Framework** | Next.js 14 (App Router) |
+| **Styling** | Tailwind CSS |
+| **Animations** | Framer Motion |
+| **Icons** | Lucide React |
+| **Logic** | React Hooks, HTML-to-Image |
+| **QR Engine** | qrcode.react |
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 📸 Preview
+> **Note:** Generate your sticker in 3 simple steps:
+1. Enter your 10-digit mobile number.
+2. Preview the premium red & white sticker design.
+3. Download the PNG and print it for your vehicle dashboard.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🚀 Deployment
+This project is live on **Vercel**:
+🔗 **[Live Demo: car-sticker.vercel.app](https://car-sticker.vercel.app/)**
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 👨‍💻 Developed by YourCoder
+I build high-performance, secure, and scalable web solutions.
+- 🌍 **Website:** [yourcoder.in](https://yourcoder.in)
+- 📂 **More Projects:** [yourcoder.in/portfolio](https://www.yourcoder.in/portfolio)
+- ✉️ **Email:** kaif@yourcoder.in
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 🛡️ License
+This project is part of the **YourCoder.in** production suite. All rights reserved.
+
+> *"Turning Peetal Nagri ideas into Global Digital Solutions."*
