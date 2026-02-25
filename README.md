@@ -47,7 +47,7 @@ This project is live on **Vercel**:
 I build high-performance, secure, and scalable web solutions.
 - 🌍 **Website:** [yourcoder.in](https://yourcoder.in)
 - 📂 **More Projects:** [yourcoder.in/portfolio](https://www.yourcoder.in/portfolio)
-- ✉️ **Email:** kaif@yourcoder.in
+- ✉️ **Email:** hello@yourcoder.in
 
 ---
 
